@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LancheBot AI</title>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial; background:#111; color:white; text-align:center; padding:40px; }
+    input, select { padding:10px; margin:10px; width:250px; border-radius:8px; border:none; }
+    button { padding:12px 20px; background:red; color:white; border:none; border-radius:8px; cursor:pointer; }
+    #resultado { margin-top:30px; white-space:pre-wrap; background:#222; padding:20px; border-radius:10px; }
+  </style>
+</head>
+<body>
+
+  <h1>🍔 LancheBot AI</h1>
+
+  <input id="produto" placeholder="Nome do Produto" /><br>
+  <input id="preco" placeholder="Preço" /><br>
+
+  <select id="tipo">
+    <option value="urgencia">Urgência</option>
+    <option value="combo">Combo</option>
+    <option value="lancamento">Lançamento</option>
+  </select><br>
+
+  <input id="horario" placeholder="Válido até (ex: 22h)" /><br>
+
+  <button onclick="gerarPost()">Gerar Post</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    async function gerarPost() {
+      const produto = document.getElementById("produto").value;
+      const preco = document.getElementById("preco").value;
+      const tipo = document.getElementById("tipo").value;
+      const horario = document.getElementById("horario").value;
+
+      const resposta = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ produto, preco, tipo, horario })
+      });
+
+      const data = await resposta.json();
+      document.getElementById("resultado").innerText = data.result;
+    }
+  </script>
+
+</body>
+</html>
